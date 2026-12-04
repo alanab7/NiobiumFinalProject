@@ -12,11 +12,8 @@ Attributes:
     punctuation(str): punctuation characters that should be stripped from input.      
 """
 
-
 import pandas as pd
 from score_calculator import score_calculator # reuse Mary's function
-
-
 
 abbreviations = pd.Series({
     "lib": "libarary", 
