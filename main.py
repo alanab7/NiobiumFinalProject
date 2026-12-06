@@ -22,7 +22,7 @@ def main():
         print(f"\nWelcome, {player.name}!")
         print("Let's play!")
 
-        building_data = hints_db("building_info.txt")
+        building_data = hints_db("building_info.json")
 
         building = random.choice(list(building_data.keys()))
 
