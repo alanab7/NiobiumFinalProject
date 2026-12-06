@@ -1,0 +1,82 @@
+[
+  {
+    "name": "McKeldin Library",
+    "clues": [
+      "Its name honors a former Maryland governor who also served as mayor of Baltimore.",
+      "Students pack its floors during finals week.",
+      "It is the largest library on campus.",
+      "It sits on the large grassy mall at the center of campus.",
+      "It is the main campus library, and the mall in front of it shares its name."
+    ]
+  },
+  {
+    "name": "Iribe Center",
+    "clues": [
+      "It opened in 2019.",
+      "It is named after an alumnus who co-founded Oculus VR.",
+      "It is home to computer science and the Institute for Advanced Computer Studies.",
+      "It is located along Paint Branch Drive near the Kim Engineering Building.",
+      "It is the glass-and-steel building where Terps study computer science."
+    ]
+  },
+  {
+    "name": "Xfinity Center",
+    "clues": [
+      "It opened in 2002.",
+      "It was originally named Comcast Center.",
+      "It seats nearly 18,000 fans.",
+      "It hosts Terps basketball and volleyball games.",
+      "It is the big arena on campus named after a cable and internet company."
+    ]
+  },
+  {
+    "name": "Eppley Recreation Center",
+    "clues": [
+      "It is named after a longtime UMD faculty member and athletics leader.",
+      "It is located near the Xfinity Center.",
+      "It has indoor pools, courts, and a climbing wall.",
+      "Students go here to work out and play intramural sports.",
+      "It is the campus rec center, often just called \"the Rec.\""
+    ]
+  },
+  {
+    "name": "Stamp Student Union",
+    "clues": [
+      "It is named after UMD's first Dean of Women.",
+      "It houses Hoff Theater and a grand ballroom.",
+      "It has an art gallery and a university bookstore.",
+      "It has a food court where many students grab lunch.",
+      "It is the campus student union, and its name sounds like something you put on an envelope."
+    ]
+  }, 
+  {
+  "name": "Ellicott Hall",
+  "clues": [
+    "It opened in 1967.",
+    "It is named after the county seat of Howard County.",
+    "It is an eight-story traditional-style residence hall on North Campus.",
+    "It is home to the Gemstone honors program and shares a community with Hagerstown and La Plata Halls.",
+    "It is the dorm near the Rec Center where students share a community bathroom on each floor."
+  ]
+},
+{
+  "name": "Kirwan Hall",
+  "clues": [
+    "It is the campus math building, and it was known as the Mathematics Building before it got a person's name.",
+    "It was built in the early 1950s.",
+    "It was renamed in 2015 to honor a former UMD president who later led the state university system.",
+    "The man it honors began his career here as an assistant professor in 1964 and later chaired the department it houses.",
+    "It is located on Campus Drive."
+  ]
+},
+{
+  "name": "Edward St. John Learning and Teaching Center",
+  "clues": [
+    "It is the high-tech classroom building on Campus Drive near McKeldin Mall, known by its three-letter initials.",
+    "It opened in 2017.",
+    "It has two green roofs.",
+    "It was the first building constructed in the center of campus in over 50 years.",
+    "It is named after a Baltimore developer and 1961 alumnus who donated $10 million toward its construction."
+  ]
+}
+]
