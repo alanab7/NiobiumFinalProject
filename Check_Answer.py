@@ -24,12 +24,12 @@ class AnswerChecker:
     """
     def __init__(self):
         self.abbreviations = pd.Series({
-            "lib": "Libarary", 
-            "mcKeldin": "McKeldin Library", 
-            "irb": "Iribe Center",
-            "Xfinity": "Xfinity Center",
-            "Eppley": "Eppley Recreation Center",
-            "Stamp": "Stamp Student Union"
+            "lib": "library", 
+            "mcKeldin": "mcKeldin library", 
+            "irb": "iribe center",
+            "xfinity": "xfinity center",
+            "eppley": "eppley recreation center",
+            "stamp": "stamp student union"
         })
         self.punctuation = ".,;:!?'\()-"
         
@@ -49,7 +49,7 @@ class AnswerChecker:
         
         for i in range(len(words)):
             if words[i] in self.abbreviations.index:
-                words[i] = self.bbreviations[words[i]]
+                words[i] = self.abbreviations[words[i]]
         cleaned = " ".join(" ".join(words).split())
         return cleaned.lower()
 

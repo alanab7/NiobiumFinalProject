@@ -5,7 +5,7 @@ import random
 from building_data import hints_db
 from player import Player
 from motivation import motivation
-from Check_Answer import validate_and_score
+from Check_Answer import AnswerChecker
 
 
 def parse_args():
@@ -39,6 +39,7 @@ def main():
         valid_answers = [b["name"] for b in building_data]
         
         hints_used = 0
+        checker = AnswerChecker()
         
         for hint in hints:
             
@@ -50,8 +51,9 @@ def main():
             answer = input("What building am I describing? ")
 
             is_correct, message, player.total_score, player.best_score = (
-                validate_and_score(answer, valid_answers, building, hints_used,
-                                   player.total_score, player.best_score)
+                checker.validate_and_score(answer, valid_answers, building, 
+                                           hints_used, player.total_score, 
+                                           player.best_score)
             )
 
             print(message)
