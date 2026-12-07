@@ -29,7 +29,10 @@ class AnswerChecker:
             "irb": "iribe center",
             "xfinity": "xfinity center",
             "eppley": "eppley recreation center",
-            "stamp": "stamp student union"
+            "stamp": "stamp student union", 
+            "ellicott" : "ellicott hall", 
+            "kirwan" : "kirwan hall", 
+            "esj" : "Edward St. John Learning and Teaching Center"
         })
         self.punctuation = ".,;:!?'\()-"
         
