@@ -32,7 +32,7 @@ class AnswerChecker:
             "stamp": "stamp student union", 
             "ellicott" : "ellicott hall", 
             "kirwan" : "kirwan hall", 
-            "esj" : "Edward St. John Learning and Teaching Center"
+            "esj" : "edward st. john learning and teaching center"
         })
         self.punctuation = ".,;:!?'\()-"
         
