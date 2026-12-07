@@ -5,6 +5,7 @@ import random
 from building_data import hints_db
 from player import Player
 from motivation import motivation
+from Check_Answer import validate_and_score
 
 def main():
     parser = argparse.ArgumentParser()
@@ -22,28 +23,49 @@ def main():
         print(f"\nWelcome, {player.name}!")
         print("Let's play!")
 
-        building_data = hints_db("building_info.txt")
+        building_data = hints_db("building_info.json")
 
+        # Select a random building
         building = random.choice(list(building_data.keys()))
 
+        # Create answer selections
+        selections = list(building_data.keys())
+
         hints_used = 1
+        is_correct = False
 
-        print("\nHere is your first clue:")
-        print(building_data[building][0])
+        # Continue giving clues until the player guesses correctly
+        # or runs out of clues
+        while hints_used <= 5 and not is_correct:
 
-        answer = input("What building am I describing? ")
+            print(f"\nHere is clue {hints_used}:")
+            print(building_data[building][hints_used - 1])
 
-        if answer.lower() == building.lower():
+            answer = input("What building am I describing? ")
 
-            is_correct = True
+            is_correct, message, player.total_score, player.best_score = validate_and_score(
+                answer,
+                selections,
+                building,
+                hints_used,
+                player.total_score,
+                player.best_score
+            )
 
-        else:
+            print(message)
 
-            is_correct = False
+            if is_correct:
+                feedback = motivation(is_correct, hints_used)
+                print(feedback)
 
-        feedback = motivation(is_correct, hints_used)
+            else:
+                hints_used += 1
 
-        print(feedback)
+        if not is_correct:
+            print(f"\nOut of clues! The building was {building}.")
+
+        print(f"\nYour total score: {player.total_score}")
+        print(f"Your best score: {player.best_score}")
 
 
 if __name__ == "__main__":

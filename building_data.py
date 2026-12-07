@@ -19,7 +19,7 @@ def hints_db(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
         
-    return data
+    return {building["name"]: building["clues"] for building in data}
                 
 
                 

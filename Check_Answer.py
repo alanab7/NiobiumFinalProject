@@ -16,11 +16,12 @@ import pandas as pd
 from score_calculator import score_calculator # reuse Mary's function
 
 abbreviations = pd.Series({
-    "lib": "libarary", 
+    "lib": "library", 
     "mckeldin": "mckeldin libarary", 
-    "irb": "institute for research in electronics and applied physics",
+    "iribe": "iribe center",
     "umd": "university of maryland",
-    "su": "stamp student union",
+    "stamp": "stamp student union",
+    "eppley": "eppley recreation center"
 })
 
 punctuation = ".,;:!?'\()-"
