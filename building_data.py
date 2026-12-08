@@ -64,7 +64,7 @@ def validate_data(data):
             raise ValueError(f"clues for '{name}' must be a non-empty list")
         
         if len(clues) != 5:
-            return ValueError("must be 5 clues")
+            raise ValueError("must be 5 clues")
 
         for clue in clues:
             if not isinstance(clue, str) or not clue.strip():
