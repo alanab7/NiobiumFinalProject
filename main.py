@@ -9,7 +9,19 @@ from Check_Answer import AnswerChecker
 
 
 def parse_args():
-    """Read the command line arguments."""
+    """
+    Techniques: the ArgumentParser class from the argparse module
+    
+    Reads the command line arguments. The only command is "start", which
+    begins the game.
+
+    Side effects:
+        Reads sys.argv. If the command is missing or not "start", argparse
+        prints a usage message and exits the program.
+
+    Returns:
+        argparse.Namespace: the parsed arguments
+    """
     parser = argparse.ArgumentParser()
 
     parser.add_argument("command", choices=["start"])
