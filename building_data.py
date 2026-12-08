@@ -24,7 +24,7 @@ def hints_db(filepath):
         data = json.load(f)
         validate_data(data)
         
-    return data
+    return {entry["name"]: entry["clues"] for entry in data}
 
 def validate_data(data):
     """
