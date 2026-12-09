@@ -70,3 +70,36 @@ class Player:
                 continue
 
             return [Player(name) for name in names]
+
+    def leaderboard(players):
+        """Rank all players, giving tied players the same (competition) rank.
+
+        Args:
+            players (dict): maps each player's name (str) to their best score (int).
+
+        Returns:
+            list of tuple: (rank, name, score), ordered highest score first.
+
+        Primary author: Cassius Waller
+        Technique(s) claimed: use of a key function (a lambda) with sorted()
+        """
+        ranked = sorted(players.items(), key=lambda pair: pair[1], reverse=True)
+        results = []
+        rank = 0
+        position = 0
+        previous_score = None
+        for name, score in ranked:
+            position += 1
+            if score != previous_score:
+                rank = position
+                previous_score = score
+            results.append((rank, name, score))
+        return results
+
+    def __str__(self):
+        """Return a readable summary of this player's name and total score.
+
+        Primary author: Cassius Waller
+        Technique(s) claimed: magic methods other than __init__
+        """
+        return f"{self.name}: {self.total_score}"

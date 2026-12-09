@@ -89,7 +89,7 @@ def main():
 
         print("\nScores:")
         for player in player_list:
-            print(f"  {player.name}: {player.total_score}")
+            print(f"  {player}")
 
         if winner_of_round:
             if len(player_list) == 1:
@@ -98,6 +98,10 @@ def main():
                 print(f"\n{winner_of_round.name} wins with {winner_of_round.total_score} points!")
         else:
             print("\nNobody guessed it, so nobody scores this round.")
+
+        print("\nLeaderboard:")
+        for rank, name, score in Player.leaderboard(players):
+            print(f"{rank}. {name} - {score}")
 
 
 if __name__ == "__main__":
