@@ -21,6 +21,8 @@ def score_calculator(number_of_hints, current_total_score=0,
 	"""
     score = 100
     
+    score = 100
+    
     for i in range(number_of_hints):
         score -= 10
     

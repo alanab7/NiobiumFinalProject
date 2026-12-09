@@ -10,11 +10,36 @@ from Check_Answer import AnswerChecker
 players = {}
 
 def parse_args():
+    """
+    Mary Magalski
+
+    Creates an ArgumentParser to accept the user's command
+    from the command line.
+
+    Returns:
+        The parsed command-line arguments.
+    
+    """
+    
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["start"])
     return parser.parse_args()
 
 def main():
+    """
+    Mary Magalski
+
+    Runs the UMD building guessing game.
+
+    Prompts the player for their name, selects a random building,
+    displays clues, checks answers, calculates scores, and
+    displays the player's final results.
+
+    Uses f-strings with expressions to display player information
+    and game results.
+    
+    """
+    
     args = parse_args()
 
     if args.command == "start":
