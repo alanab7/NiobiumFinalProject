@@ -6,6 +6,7 @@ import json
 from building_data import hints_db
 from player import Player
 from motivation import motivation, performance_rating
+from motivation import motivation, performance_rating
 from Check_Answer import AnswerChecker
 
 players = {}
