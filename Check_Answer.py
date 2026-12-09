@@ -36,6 +36,12 @@ class AnswerChecker:
 
     def clean(self, text):
         """
+        
+        Primary Author: Lily Wang
+        
+        Techniques demonstrated: 
+            conditional expressions (not to be confused with conditional statements!)
+
         Lowercase and remove punctuation, then expand abbreviations.
 
         Args:
@@ -53,13 +59,13 @@ class AnswerChecker:
 
         # Check the entire answer first to avoid expanding a full
         # building name more than once.
-        if cleaned in self.abbreviations.index:
-            return self.abbreviations[cleaned]
 
-        return cleaned
+        return self.abbreviations[cleaned] if cleaned in self.abbreviations.index else cleaned
 
     def answer_validation(self, answer, selections, solution):
         """
+        Primary Author: Lily Wang
+        
         Validate the player's guess against the correct building.
 
         Returns:
@@ -83,6 +89,12 @@ class AnswerChecker:
     def validate_and_score(self, answer, selections, solution, hints_used,
                            total=0, best=0):
         """
+        Primary Author: Lily Wang
+        
+        Techniques demonstrated: 
+            optional parameters and/or keyword arguments;
+            sequence unpacking
+            
         Validate a guess and update the running score if it is correct.
 
         Returns:
