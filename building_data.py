@@ -8,7 +8,8 @@ def hints_db(filepath):
     Techniques: use of json.dumps(), json.loads(), json.dump(), or json.load(), 
     with statements
     
-    Reads the data file a creates databse of building names and hints that correspond to them. 
+    Reads the data file a creates databse of building names 
+    and hints that correspond to them. 
         
     Args:
         filepath(str): path to file that contains building names and hints 
@@ -30,7 +31,8 @@ def validate_data(data):
     """
     Primary Author: Alana Burgos
         
-    Reads through the list of dictionaries and verifies that all entries are valid 
+    Reads through the list of dictionaries and verifies that all 
+    entries are valid 
     
     Args:
         data(list): list of dictionaries holding building name and hints

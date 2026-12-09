@@ -31,12 +31,12 @@ def main():
     args = parse_args()
 
     if args.command == "start":
-        name = input("What is your name? ")
 
-        player = Player(name)
+        player_list = Player.ask_for_players()
         checker = AnswerChecker()
 
-        print(f"\nWelcome, {player.name}!")
+        names = " and ".join(player.name for player in player_list)
+        print(f"\nWelcome, {names}!")
         print("Let's play!")
 
         building_data = hints_db("building_info.json")
@@ -48,8 +48,8 @@ def main():
         building = random.choice(list(building_data.keys()))
         selections = list(building_data.keys())
 
+        winner_of_round = None
         hints_used = 0
-        is_correct = False
 
         for clue in building_data[building]:
             hints_used += 1
@@ -57,39 +57,47 @@ def main():
             print(f"\nHere is clue number {hints_used}:")
             print(clue)
 
-            answer = input("What building am I describing? ")
+            for player in player_list:
+                answer = input(f"{player.name}, what building am I describing? ")
 
-            is_correct, message, total, best = checker.validate_and_score(
-                answer,
-                selections,
-                building,
-                hints_used,
-                player.total_score,
-                player.best_score
-            )
-
-            print(message)
-
-            if is_correct:
-                winner = Player.update_player(
-                    players, player.name, best
+                is_correct, message, total, best = checker.validate_and_score(
+                    answer,
+                    selections,
+                    building,
+                    hints_used,
+                    player.total_score,
+                    player.best_score
                 )
-                player.total_score = total
-                player.best_score = best
+
+                print(message)
+
+                if is_correct:
+                    player.total_score = total
+                    player.best_score = best
+                    winner_of_round = player
+                    print(motivation(is_correct, hints_used))
+                    break
+
+            if winner_of_round:
                 break
 
-        feedback = motivation(is_correct, hints_used)
-        print(feedback)
-
-        if not is_correct:
+        if not winner_of_round:
             print(f"\nOut of clues! The building was {building}.")
 
-        print(f"\nYour total score: {player.total_score}")
-        print(f"Your best score: {player.best_score}")
+        for player in player_list:
+            Player.update_player(players, player.name, player.best_score)
 
-        if players:
-            print(f"Current winner: {winner[0]}")
-            print(f"Winning score: {winner[1]}")
+        print("\nScores:")
+        for player in player_list:
+            print(f"  {player.name}: {player.total_score}")
+
+        if winner_of_round:
+            if len(player_list) == 1:
+                print(f"\nYou got it with {winner_of_round.total_score} points!")
+            else:
+                print(f"\n{winner_of_round.name} wins with {winner_of_round.total_score} points!")
+        else:
+            print("\nNobody guessed it, so nobody scores this round.")
 
 
 if __name__ == "__main__":
