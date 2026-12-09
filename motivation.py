@@ -1,3 +1,4 @@
+# Laila Solomon
 def motivation(is_correct, hints_used):
     """ 
     Gives the player feedback based on their guess and how many 
@@ -35,3 +36,27 @@ def motivation(is_correct, hints_used):
     feedback = feedback + "Hints used: " + str(hints_used)
 
     return feedback.strip()
+
+def performance_rating(is_correct, hints_used):
+    """
+    Gives the player a performance rating based on their results.
+
+    Args:
+        is_correct: Whether the player's guess was correct.
+        hints_used: Number of hints the player used.
+
+    Returns:
+        str: The player's performance rating.
+    """
+    if not is_correct:
+        rating = "Keep Exploring"
+    elif hints_used == 1:
+        rating = "Campus Expert"
+    elif hints_used == 2:
+        rating = "Advanced Explorer"
+    elif hints_used == 3:
+        rating = "Campus Explorer"
+    else:
+        rating = "Campus Beginner"
+
+    return rating
