@@ -165,10 +165,8 @@ def play_round(player, building_data, checker):
         rating = performance_rating(False, hints_used)
         print(f"Performance Rating: {rating}")
 
-    # Update the player's best score on the leaderboard.
     Player.update_player(players, player.name, player.best_score)
 
-    # Save the leaderboard after every round.
     save_leaderboard()
 
     print(f"\n{player.name}'s total score: {player.total_score}")
@@ -200,13 +198,11 @@ def main():
 
     if args.command == "start":
 
-        # Load the previously saved leaderboard.
         players.update(load_leaderboard())
 
         player_list = Player.ask_for_players()
         checker = AnswerChecker()
 
-        # Restore returning players' previous best scores.
         for player in player_list:
             if player.name in players:
                 player.best_score = max(
@@ -225,24 +221,18 @@ def main():
             print("No building information was found.")
             return
 
-        # Start with the first player.
         current_player = 0
 
         while True:
 
-            # Select the player whose turn it is.
             player = player_list[current_player]
 
-            # Allow the player to complete one round.
             play_round(player, building_data, checker)
 
-            # Display the updated leaderboard.
             display_leaderboard()
 
-            # Move to the next player.
             current_player = (current_player + 1) % len(player_list)
 
-            # Ask whether to continue playing.
             play_again = input(
                 "\nWould you like to play another round? (yes/no): "
             ).lower().strip()
