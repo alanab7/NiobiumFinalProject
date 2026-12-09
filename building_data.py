@@ -51,7 +51,8 @@ def validate_data(data):
     for entry in data:
 
         if not isinstance(entry, dict) or not entry:
-            raise ValueError("each entry in the list must be a non-empty dictionary")
+            raise ValueError(
+                "each entry in the list must be a non-empty dictionary")
 
 
         name = entry.get("name")
@@ -70,7 +71,8 @@ def validate_data(data):
 
         for clue in clues:
             if not isinstance(clue, str) or not clue.strip():
-                raise ValueError(f"all clues for '{name}' must be non-empty strings")
+                raise ValueError(
+                    f"all clues for '{name}' must be non-empty strings")
             
             
                 
