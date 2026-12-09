@@ -3,7 +3,7 @@ import random
 
 from building_data import hints_db
 from player import Player
-from motivation import motivation
+from motivation import motivation, performance_rating
 from Check_Answer import AnswerChecker
 
 players = {}
@@ -81,13 +81,20 @@ def main():
                     player.best_score = best
                     winner_of_round = player
                     print(motivation(is_correct, hints_used))
+                    rating = performance_rating (is_correct, hints_used)
+                    print(f"Performance Rating: {rating}")
                     break
+                elif hints_used < 5:
+                    print(motivation(False, hints_used))
 
             if winner_of_round:
                 break
 
         if not winner_of_round:
             print(f"\nOut of clues! The building was {building}.")
+            print(motivation(False, hints_used))
+            rating = performance_rating(False, hints_used)
+            print(f"Performance Rating: {rating}")
 
         for player in player_list:
             Player.update_player(players, player.name, player.best_score)
