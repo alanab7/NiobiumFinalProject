@@ -6,7 +6,6 @@ import json
 from building_data import hints_db
 from player import Player
 from motivation import motivation, performance_rating
-from motivation import motivation, performance_rating
 from Check_Answer import AnswerChecker
 
 players = {}
@@ -69,6 +68,7 @@ def save_leaderboard():
     file.close()
 
 
+
 def display_leaderboard():
     """
     Displays the five highest-scoring players on the leaderboard.
@@ -83,13 +83,9 @@ def display_leaderboard():
         print("No scores yet!")
         return
 
-    sorted_players = sorted(
-        players.items(),
-        key=lambda player: player[1],
-        reverse=True
-    )
+    ranked_players = Player.leaderboard(players)
 
-    for rank, (name, score) in enumerate(sorted_players[:5], start=1):
+    for rank, name, score in ranked_players[:5]:
         print(f"{rank}. {name} - {score}")
 
 
