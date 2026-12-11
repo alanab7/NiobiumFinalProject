@@ -44,7 +44,7 @@ class Player:
         Technique: Regular expressions, comprehension or generator expressions 
         
         Ask for one or two player names in a single line and create them.
-        Must be in the format of "Bob or Bob and Katy".
+        Must be in the format of "Bob or Bob and Katy". (case insensitive)
 
         Side effects:
             Prints prompts and reads from the keyboard.

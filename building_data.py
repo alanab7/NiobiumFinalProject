@@ -8,7 +8,7 @@ def hints_db(filepath):
     Techniques: use of json.dumps(), json.loads(), json.dump(), or json.load(), 
     with statements
     
-    Reads the data file a creates databse of building names 
+    Reads the data file and creates database of building names 
     and hints that correspond to them. 
         
     Args:
