@@ -1,17 +1,14 @@
 
 import argparse
 import random
-import json
 
 from building_data import hints_db
 from player import Player
 from motivation import motivation, performance_rating
 from Check_Answer import AnswerChecker
+from leaderboard import load_leaderboard, save_leaderboard, display_leaderboard
 
 players = {}
-
-LEADERBOARD_FILE = "leaderboard.json"
-
 
 def parse_args():
     """
@@ -31,62 +28,6 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["start"])
     return parser.parse_args()
-
-
-def load_leaderboard():
-    """
-    Loads previously saved leaderboard information.
-
-    Returns:
-        dict: Player names and their best scores.
-
-    Side effects:
-        Reads leaderboard information from leaderboard.json.
-    """
-
-    try:
-        file = open(LEADERBOARD_FILE, "r")
-        leaderboard = json.load(file)
-        file.close()
-        return leaderboard
-
-    except FileNotFoundError:
-        return {}
-
-
-def save_leaderboard():
-    """
-    Saves the current leaderboard information to a JSON file.
-
-    Side effects:
-        Creates or updates leaderboard.json with player names
-        and their best scores.
-    """
-
-    file = open(LEADERBOARD_FILE, "w")
-    json.dump(players, file, indent=4)
-    file.close()
-
-
-
-def display_leaderboard():
-    """
-    Displays the five highest-scoring players on the leaderboard.
-
-    Side effects:
-        Prints the player rankings and scores to the console.
-    """
-
-    print("\nLeaderboard - Top 5:")
-
-    if not players:
-        print("No scores yet!")
-        return
-
-    ranked_players = Player.leaderboard(players)
-
-    for rank, name, score in ranked_players[:5]:
-        print(f"{rank}. {name} - {score}")
 
 
 def play_round(player, building_data, checker):
@@ -163,7 +104,7 @@ def play_round(player, building_data, checker):
 
     Player.update_player(players, player.name, player.best_score)
 
-    save_leaderboard()
+    save_leaderboard(players)
 
     print(f"\n{player.name}'s total score: {player.total_score}")
 
@@ -225,7 +166,7 @@ def main():
 
             play_round(player, building_data, checker)
 
-            display_leaderboard()
+            display_leaderboard(players)
 
             current_player = (current_player + 1) % len(player_list)
 
@@ -245,7 +186,7 @@ def main():
         for player in player_list:
             print(f"  {player}")
 
-        display_leaderboard()
+        display_leaderboard(players)
 
 
 if __name__ == "__main__":
