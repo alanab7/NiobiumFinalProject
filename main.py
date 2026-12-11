@@ -161,8 +161,8 @@ def play_round(player, building_data, checker):
         rating = performance_rating(False, hints_used)
         print(f"Performance Rating: {rating}")
 
-    Player.update_player(players, player.name, player.best_score)
-
+    Player.update_player(players, player.name, player.total_score)
+    
     save_leaderboard()
 
     print(f"\n{player.name}'s total score: {player.total_score}")
@@ -201,8 +201,8 @@ def main():
 
         for player in player_list:
             if player.name in players:
-                player.best_score = max(
-                    player.best_score,
+                player.total_score = max(
+                    player.total_score,
                     players[player.name]
                 )
 
